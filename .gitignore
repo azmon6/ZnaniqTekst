@@ -1,0 +1,18 @@
+# Ignore model output and database files
+
+author_change_model/
+temp_results/
+easy/**
+hard/**
+medium/**   
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+.DS_Store
+.idea/
