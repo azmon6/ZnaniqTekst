@@ -14,12 +14,12 @@ class AuthorChangeDataset(Dataset):
     def _load_samples(self):
         samples = []
         txt_files = [f for f in os.listdir(self.data_dir) if f.startswith('problem-') and f.endswith('.txt')]
-        # Only use the first 100 problems (problem-1.txt to problem-100.txt)
+        # Only use the first 300 problems (problem-1.txt to problem-300.txt)
         limited_files = []
         for f in txt_files:
             try:
                 idx = int(f.split('-')[1].split('.')[0])
-                if 1 <= idx <= 100:
+                if 1 <= idx <= 4200:
                     limited_files.append((idx, f))
             except Exception:
                 continue
