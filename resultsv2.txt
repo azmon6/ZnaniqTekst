@@ -1,0 +1,46 @@
+Epoch 1/15
+  Train Loss: 0.3245, Accuracy: 0.84
+  Val   Loss: 0.3052, Accuracy: 0.86
+Epoch 2/15
+  Train Loss: 0.2527, Accuracy: 0.88
+  Val   Loss: 0.3117, Accuracy: 0.86
+Epoch 3/15
+  Train Loss: 0.1893, Accuracy: 0.92
+  Val   Loss: 0.3523, Accuracy: 0.87
+Epoch 4/15
+  Train Loss: 0.1333, Accuracy: 0.95
+  Val   Loss: 0.4752, Accuracy: 0.87
+Epoch 5/15
+  Train Loss: 0.0949, Accuracy: 0.97
+  Val   Loss: 0.4603, Accuracy: 0.86
+Epoch 6/15
+  Train Loss: 0.0950, Accuracy: 0.97
+  Val   Loss: 0.5121, Accuracy: 0.86
+Epoch 7/15
+  Train Loss: 0.0732, Accuracy: 0.97
+  Val   Loss: 0.4749, Accuracy: 0.85
+Epoch 8/15
+  Train Loss: 0.0641, Accuracy: 0.98
+  Val   Loss: 0.4125, Accuracy: 0.86
+Epoch 9/15
+  Train Loss: 0.0528, Accuracy: 0.98
+  Val   Loss: 0.6934, Accuracy: 0.86
+Epoch 10/15
+  Train Loss: 0.0480, Accuracy: 0.98
+  Val   Loss: 0.6489, Accuracy: 0.86
+Epoch 11/15
+  Train Loss: 0.1013, Accuracy: 0.96
+  Val   Loss: 0.6595, Accuracy: 0.85
+Epoch 12/15
+  Train Loss: 0.1051, Accuracy: 0.96
+  Val   Loss: 0.4258, Accuracy: 0.85
+Epoch 13/15
+  Train Loss: 0.0794, Accuracy: 0.98
+  Val   Loss: 0.7304, Accuracy: 0.84
+Epoch 14/15
+  Train Loss: 0.0773, Accuracy: 0.98
+  Val   Loss: 0.6030, Accuracy: 0.84
+Epoch 15/15
+  Train Loss: 0.1067, Accuracy: 0.96
+  Val   Loss: 0.3894, Accuracy: 0.82
+Number of different elements: 1906

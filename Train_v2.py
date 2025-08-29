@@ -11,16 +11,13 @@ import json
 import glob
 import os
  
-# Use GPU if available
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
- 
-# Suppress tokenizer warnings about overflowing tokens
+
 warnings.filterwarnings("ignore", message=".*overflowing tokens are not returned.*")
-# Load tokenizer and BERT
 tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
 bert_model = BertModel.from_pretrained('bert-base-uncased')
 
-LIMIT_FILES = 100
+LIMIT_FILES = 4200
 
 def read_sentence_pairs_from_txt(filepath):
     with open(filepath, 'r', encoding='utf-8') as f:
@@ -32,9 +29,8 @@ def get_changes_list_from_json(filepath):
         data = json.load(f)
     return data.get("changes", [])
 
-def load_all_sentence_pairs(problem_files=None, directory="./easy/train/"):
+def load_all_sentence_pairs(problem_files=None, directory="./hard/train/"):
     if problem_files is None:
-        # Find all files matching problem-*.txt in the given directory
         pattern = os.path.join(directory, "problem-*.txt")
         problem_files = sorted(glob.glob(pattern))[:LIMIT_FILES]
     else:
@@ -45,7 +41,7 @@ def load_all_sentence_pairs(problem_files=None, directory="./easy/train/"):
         all_pairs.extend(pairs)
     return all_pairs
 
-def load_all_changes_lists(problem_files=None, directory="./easy/train/"):
+def load_all_changes_lists(problem_files=None, directory="./hard/train/"):
     if problem_files is None:
         pattern = os.path.join(directory, "truth-problem-*.json")
         problem_files = sorted(glob.glob(pattern))[:LIMIT_FILES]
@@ -57,15 +53,9 @@ def load_all_changes_lists(problem_files=None, directory="./easy/train/"):
         all_changes.extend(changes)
     return all_changes
 
-# Example usage:
-# all_sentence_pairs = load_all_sentence_pairs()  # Loads from current directory
-# all_sentence_pairs = load_all_sentence_pairs(directory="/path/to/dir")
-
-# Sample data
 sentence_pairs = load_all_sentence_pairs()
-labels = load_all_changes_lists()  # 0 = same style, 1 = different style
-
-# Dataset class using sentence-pair input
+labels = load_all_changes_lists()
+print("DONE LOADING")
 class SentencePairDataset(Dataset):
     def __init__(self, sentence_pairs, labels, tokenizer, max_len=128):
         self.pairs = sentence_pairs
@@ -176,8 +166,38 @@ def eval_model(model, dataloader):
 # Train the model
 epochs = 5
 for epoch in range(epochs):
+    print(f"Start Epoch {epoch+1}")
     train_loss, train_acc = train_epoch(model, train_loader)
     val_loss, val_acc = eval_model(model, val_loader)
     print(f"Epoch {epoch+1}/{epochs}")
     print(f"  Train Loss: {train_loss:.4f}, Accuracy: {train_acc:.2f}")
     print(f"  Val   Loss: {val_loss:.4f}, Accuracy: {val_acc:.2f}")
+
+val_sentence_pairs = load_all_sentence_pairs(directory="./hard/validation/")
+val_labels = load_all_changes_lists(directory="./hard/validation/")
+
+val_dataset_full = SentencePairDataset(val_sentence_pairs, val_labels, tokenizer)
+val_loader_full = DataLoader(val_dataset_full, batch_size=2)
+
+model.eval()
+results = []
+with torch.no_grad():
+    for batch in val_loader_full:
+        inputs, _ = batch
+        inputs = {k: v.to(device) for k, v in inputs.items()}
+        outputs = model(**inputs)
+        results.extend(outputs.cpu().numpy().tolist())
+predicted_labels = [int(r > 0.5) for r in results]
+differences = [int(pred != true) for pred, true in zip(predicted_labels, val_labels)]
+num_differences = sum(differences)
+print(f"Number of different elements: {num_differences}")
+print(len(results))
+print(len(val_labels))
+
+if True:
+    save_path = "bert_classifier.pt"
+    torch.save({
+        'model_state_dict': model.state_dict(),
+        'tokenizer': tokenizer.name_or_path
+    }, save_path)
+    print(f"Model saved to {save_path}")
